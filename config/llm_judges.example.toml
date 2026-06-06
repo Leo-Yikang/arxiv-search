@@ -1,0 +1,47 @@
+[settings]
+enabled = true
+timeout = 60
+temperature = 0.1
+max_tokens = 900
+
+[settings.weights]
+topic_fit = 1.2
+system_contribution = 1.4
+evidence_strength = 1.3
+novelty = 0.9
+practical_value = 1.2
+credibility = 0.8
+risk = 0.9
+
+[[providers]]
+name = "ustc"
+enabled = true
+base_url = "https://api.llm.ustc.edu.cn/v1"
+api_key_env = "USTC_API_KEY"
+api_key = ""
+model = "deepseek-v4-pro"
+timeout = 60
+temperature = 0.1
+max_tokens = 38400
+
+[[providers]]
+name = "kimi"
+enabled = false
+base_url = "https://api.kimi.com/coding/v1"
+api_key_env = "KIMI_CODING_API_KEY"
+api_key = ""
+model = "kimi-k2.6"
+timeout = 80
+temperature = 0.1
+max_tokens = 38400
+
+[[providers]]
+name = "deepseek"
+enabled = true
+base_url = "https://api.deepseek.com/v1"
+api_key_env = "DEEPSEEK_API_KEY"
+api_key = ""
+model = "deepseek-v4-pro"
+timeout = 60
+temperature = 0.1
+max_tokens = 38400

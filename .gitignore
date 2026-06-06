@@ -1,0 +1,9 @@
+config/llm_judges.toml
+data/judge_cache.json
+data/brief_cache.json
+output/
+pdfs/
+__pycache__/
+*.pyc
+.crush/
+.DS_Store

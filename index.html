@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>arXiv Reading Desk</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./assets/styles.css?v=8" />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+          processEscapes: true
+        },
+        svg: { fontCache: "global" },
+        options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+      };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local arXiv Briefing</p>
+          <h1>论文巡检</h1>
+        </div>
+        <div class="top-actions">
+          <div class="view-switch" role="tablist" aria-label="页面">
+            <button id="dailyViewButton" class="is-active" type="button">每日更新</button>
+            <button id="randomViewButton" type="button">随机抓取</button>
+          </div>
+          <label class="search">
+            <span>搜索</span>
+            <input id="searchInput" type="search" placeholder="标题、作者、标签、摘要" autocomplete="off" />
+          </label>
+          <button id="clearFilters" class="ghost-button" type="button">清空筛选</button>
+        </div>
+      </header>
+
+      <section class="summary-strip" aria-label="概览">
+        <div>
+          <span id="paperCount">0</span>
+          <small>篇入选</small>
+        </div>
+        <div>
+          <span id="dateCount">0</span>
+          <small>个日期</small>
+        </div>
+        <div>
+          <span id="versionCount">0</span>
+          <small>个新版本</small>
+        </div>
+      </section>
+
+      <div class="layout">
+        <aside class="filters" aria-label="领域筛选">
+          <div class="filter-header">
+            <h2>领域</h2>
+            <span id="fieldCount">0</span>
+          </div>
+          <div id="fieldList" class="field-list"></div>
+        </aside>
+
+        <section class="feed" aria-live="polite">
+          <div class="feed-toolbar">
+            <div>
+              <h2>按日期</h2>
+              <p id="activeHint">显示全部论文</p>
+            </div>
+            <label class="toggle">
+              <input id="versionOnly" type="checkbox" />
+              <span>只看新版本</span>
+            </label>
+          </div>
+          <div id="paperFeed"></div>
+          <div id="emptyState" class="empty" hidden>
+            没有匹配当前筛选条件的论文。
+          </div>
+        </section>
+      </div>
+
+      <section id="randomPanel" class="random-panel" hidden>
+        <div class="random-header">
+          <div>
+            <p class="eyebrow">Explore Archive</p>
+            <h2>随机抓取</h2>
+            <p>
+              从 arXiv 最近三年里抽取候选论文。这里只做标题级预筛，确认导入后再拉取详情、下载 PDF，并生成更完整的介绍。
+            </p>
+          </div>
+          <div class="random-controls">
+            <label>
+              <span>大领域</span>
+              <select id="randomTopic">
+                <option value="all">系统 + AI</option>
+                <option value="systems">系统</option>
+                <option value="ai">AI</option>
+              </select>
+            </label>
+            <label>
+              <span>数量</span>
+              <input id="randomCount" type="number" min="1" max="30" value="3" />
+            </label>
+            <label>
+              <span>最低评级</span>
+              <select id="randomMinimum">
+                <option value="B">B</option>
+                <option value="B+">B+</option>
+                <option value="A-">A-</option>
+              </select>
+            </label>
+            <button id="fetchRandom" type="button">开始抓取</button>
+          </div>
+        </div>
+        <div id="randomStatus" class="status-line">等待抓取。</div>
+        <div id="candidateList" class="candidate-list"></div>
+        <div class="import-bar">
+          <button id="importSelected" type="button">确认导入选中论文</button>
+          <span id="selectedCount">已选 0 篇</span>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="paperDialog" class="paper-dialog">
+      <article>
+        <button id="closeDialog" class="icon-button" type="button" aria-label="关闭">×</button>
+        <div id="dialogContent"></div>
+      </article>
+    </dialog>
+
+    <script src="./data/papers.js?v=8"></script>
+    <script src="./assets/app.js?v=8"></script>
+  </body>
+</html>
